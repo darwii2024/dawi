@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Happy 21st Birthday 💙</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow-x:hidden;background:#02152b}
+
+/* ─── PAGES ─── */
+.page{
+  min-height:100vh;width:100%;position:fixed;top:0;left:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .7s ease;z-index:1;
+}
+.page.active{opacity:1;pointer-events:all;z-index:10}
+
+/* ─── SHARED BG ─── */
+.page{
+  background:radial-gradient(ellipse at 20% 50%,#0a2a52 0%,#02152b 60%);
+}
+canvas#fireworksCanvas{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:5;display:none;
+}
+
+/* ─── STARS ─── */
+#starsLayer{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;overflow:hidden;
+}
+.star{
+  position:absolute;border-radius:50%;background:#fff;
+  animation:tw 2s infinite alternate;
+}
+@keyframes tw{0%{opacity:.2}100%{opacity:.9}}
+
+/* ─── TYPOGRAPHY ─── */
+.serif{font-family:'Playfair Display',serif}
+.sans{font-family:'Lato',sans-serif}
+
+/* ─────────────────────────
+   PAGE 1 — LOGIN
+───────────────────────── */
+.login-box{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:24px;
+  padding:44px 36px;
+  width:min(88vw,380px);
+  text-align:center;
+  backdrop-filter:blur(12px);
+  position:relative;z-index:2;
+}
+.lock-icon{font-size:48px;margin-bottom:16px;animation:lockbob 3s ease infinite}
+@keyframes lockbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.login-box h2{
+  font-family:'Playfair Display',serif;
+  font-size:22px;color:#fff;margin-bottom:6px;
+}
+.login-box p{font-family:'Lato',sans-serif;font-size:13px;color:rgba(255,255,255,.45);margin-bottom:28px;letter-spacing:.5px}
+.input-wrap{position:relative;margin-bottom:18px}
+.input-wrap input{
+  width:100%;padding:14px 18px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:12px;color:#fff;
+  font-family:'Lato',sans-serif;font-size:16px;
+  outline:none;transition:border .3s;
+  -webkit-text-security:disc;
+  text-security:disc;
+  letter-spacing:4px;
+  text-align:center;
+}
+.input-wrap input:focus{border-color:#d4af37}
+.btn-gold{
+  width:100%;padding:14px;
+  background:linear-gradient(135deg,#d4af37,#f0d060);
+  border:none;border-radius:12px;
+  font-family:'Lato',sans-serif;font-size:15px;
+  font-weight:700;color:#1a1200;
+  cursor:pointer;letter-spacing:1px;
+  transition:transform .2s,box-shadow .2s;
+  text-transform:uppercase;
+}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,175,55,.4)}
+.btn-gold:active{transform:scale(.97)}
+.error-msg{
+  color:#ff6b6b;font-size:13px;font-family:'Lato',sans-serif;
+  margin-top:14px;min-height:20px;letter-spacing:.3px;
+}
+.shake{animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+/* ─────────────────────────
+   PAGE 2 — HAPPY BIRTHDAY
+───────────────────────── */
+.bday-content{
+  text-align:center;position:relative;z-index:2;
+  padding:20px;display:flex;flex-direction:column;align-items:center;
+}
+.age-ring{
+  width:140px;height:140px;border-radius:50%;
+  background:linear-gradient(135deg,#d4af37,#f5e27a);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:64px;font-weight:700;
+  color:#1a1200;margin-bottom:24px;
+  box-shadow:0 0 0 6px rgba(212,175,55,.25),0 0 60px rgba(212,175,55,.5);
+  animation:ringpop .8s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes ringpop{from{transform:scale(0) rotate(-20deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.bday-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(36px,10vw,64px);
+  color:#fff;line-height:1.15;margin-bottom:8px;
+  animation:fadeUp .8s .2s both ease;
+}
+.bday-title span{color:#d4af37;display:block;font-style:italic}
+.bday-sub{
+  font-family:'Lato',sans-serif;font-size:14px;
+  color:rgba(255,255,255,.5);letter-spacing:4px;
+  text-transform:uppercase;margin-bottom:36px;
+  animation:fadeUp .8s .4s both ease;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.btn-next{
+  padding:14px 40px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:50px;
+  font-family:'Lato',sans-serif;font-size:14px;
+  color:#fff;cursor:pointer;letter-spacing:2px;
+  text-transform:uppercase;transition:all .3s;
+  display:inline-flex;align-items:center;gap:10px;
+}
+.btn-next:hover{background:rgba(212,175,55,.2);border-color:#d4af37;color:#d4af37}
+.confetti-wrap{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:6}
+.cp{
+  position:absolute;width:8px;height:8px;
+  border-radius:2px;animation:fall linear forwards;
+}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+/* ─────────────────────────
+   PAGE 3 — MUSIC
+───────────────────────── */
+.music-content{
+  width:min(92vw,440px);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:20px;
+  padding:20px 0;
+}
+.music-heading{
+  font-family:'Playfair Display',serif;font-size:28px;
+  color:#fff;text-align:center;
+}
+.music-heading span{color:#d4af37;font-style:italic}
+.spotify-wrap{
+  width:100%;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:20px;padding:24px;
+  backdrop-filter:blur(8px);
+}
+.spotify-label{
+  font-family:'Lato',sans-serif;font-size:12px;
+  color:rgba(255,255,255,.4);letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:12px;text-align:center;
+}
+.spotify-input{
+  width:100%;padding:12px 16px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:10px;color:#fff;
+  font-family:'Lato',sans-serif;font-size:14px;
+  outline:none;transition:border .3s;margin-bottom:12px;
+}
+.spotify-input:focus{border-color:#1DB954}
+.btn-spotify{
+  width:100%;padding:13px;
+  background:linear-gradient(135deg,#1DB954,#1ed760);
+  border:none;border-radius:10px;
+  font-family:'Lato',sans-serif;font-size:14px;
+  font-weight:700;color:#fff;cursor:pointer;
+  letter-spacing:1px;transition:all .3s;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.btn-spotify:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(29,185,84,.4)}
+.spotify-embed-wrap{
+  width:100%;border-radius:14px;overflow:hidden;
+  display:none;margin-top:8px;
+}
+.spotify-embed-wrap iframe{width:100%;border:none;border-radius:14px}
+.music-note{
+  font-family:'Lato',sans-serif;font-size:12px;
+  color:rgba(255,255,255,.35);text-align:center;line-height:1.6;
+}
+.music-preset-title{
+  font-family:'Lato',sans-serif;font-size:12px;
+  color:rgba(255,255,255,.4);letter-spacing:1px;
+  text-transform:uppercase;margin-bottom:10px;text-align:center;
+}
+.preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.preset-btn{
+  padding:8px 10px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:8px;color:rgba(255,255,255,.7);
+  font-family:'Lato',sans-serif;font-size:11px;
+  cursor:pointer;transition:all .2s;text-align:left;
+  line-height:1.4;
+}
+.preset-btn:hover,.preset-btn.picked{background:rgba(29,185,84,.15);border-color:#1DB954;color:#fff}
+.preset-btn strong{display:block;font-size:12px;color:#fff}
+
+/* ─────────────────────────
+   PAGE 4 — GALLERY
+───────────────────────── */
+.gallery-content{
+  width:min(96vw,480px);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:18px;
+  padding:24px 0;
+  max-height:100vh;overflow-y:auto;
+}
+.gallery-content::-webkit-scrollbar{width:4px}
+.gallery-content::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:2px}
+.gallery-heading{
+  font-family:'Playfair Display',serif;font-size:26px;
+  color:#fff;text-align:center;line-height:1.3;
+}
+.gallery-heading span{color:#d4af37;font-style:italic}
+.photo-grid{
+  width:100%;display:grid;
+  grid-template-columns:repeat(2,1fr);gap:10px;
+}
+.photo-slot{
+  aspect-ratio:1;border-radius:14px;
+  border:2px dashed rgba(255,255,255,.2);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  cursor:pointer;overflow:hidden;
+  transition:border-color .3s;position:relative;
+  background:rgba(255,255,255,.04);
+}
+.photo-slot:hover{border-color:#d4af37}
+.photo-slot img{width:100%;height:100%;object-fit:cover;display:none;border-radius:12px}
+.photo-slot .slot-label{
+  font-family:'Lato',sans-serif;font-size:11px;
+  color:rgba(255,255,255,.3);letter-spacing:1px;
+  margin-top:6px;
+}
+.photo-slot .slot-icon{font-size:28px;opacity:.3}
+.photo-slot input{display:none}
+.gallery-hint{
+  font-family:'Lato',sans-serif;font-size:12px;
+  color:rgba(255,255,255,.35);text-align:center;line-height:1.6;
+}
+
+/* ─────────────────────────
+   PAGE 5 — LETTER
+───────────────────────── */
+.letter-content{
+  width:min(92vw,480px);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:20px;
+  padding:32px 0;
+  max-height:100vh;overflow-y:auto;
+}
+.letter-content::-webkit-scrollbar{width:4px}
+.letter-content::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:2px}
+.letter-icon{font-size:48px;animation:hbounce 2s ease infinite}
+@keyframes hbounce{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.letter-card{
+  width:100%;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(212,175,55,.3);
+  border-radius:20px;padding:32px 28px;
+  backdrop-filter:blur(12px);
+  position:relative;
+}
+.letter-card::before{
+  content:'';position:absolute;top:-1px;left:20px;right:20px;
+  height:2px;background:linear-gradient(90deg,transparent,#d4af37,transparent);
+  border-radius:1px;
+}
+.letter-from{
+  font-family:'Lato',sans-serif;font-size:11px;
+  color:rgba(255,255,255,.4);letter-spacing:3px;
+  text-transform:uppercase;margin-bottom:16px;
+}
+.letter-body{
+  width:100%;min-height:220px;
+  background:transparent;border:none;
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:16px;line-height:1.9;color:#fff;
+  resize:none;outline:none;
+}
+.letter-body::placeholder{color:rgba(255,255,255,.2);font-style:italic}
+.letter-sig{
+  margin-top:20px;border-top:1px solid rgba(255,255,255,.1);
+  padding-top:16px;
+  font-family:'Playfair Display',serif;font-size:14px;
+  font-style:italic;color:rgba(255,255,255,.5);
+}
+.sig-input{
+  background:transparent;border:none;
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:16px;color:#d4af37;outline:none;
+  width:100%;margin-top:4px;
+}
+.sig-input::placeholder{color:rgba(212,175,55,.3)}
+.finish-note{
+  font-family:'Lato',sans-serif;font-size:13px;
+  color:rgba(255,255,255,.45);text-align:center;line-height:1.7;
+}
+.hearts-burst{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:7;
+}
+.hrt{
+  position:absolute;font-size:20px;
+  animation:hfly 3s ease forwards;
+}
+@keyframes hfly{
+  0%{transform:translateY(60vh) scale(0);opacity:1}
+  100%{transform:translateY(-20vh) scale(1.5);opacity:0}
+}
+
+/* ─── FLOATING MUSIC BADGE ─── */
+.music-badge{
+  position:fixed;bottom:20px;right:20px;z-index:20;
+  background:rgba(29,185,84,.15);
+  border:1px solid rgba(29,185,84,.4);
+  border-radius:50px;padding:8px 16px;
+  display:none;align-items:center;gap:8px;
+  font-family:'Lato',sans-serif;font-size:12px;
+  color:#1ed760;letter-spacing:.5px;
+  animation:badgepop .4s ease;
+}
+@keyframes badgepop{from{transform:scale(0)}to{transform:scale(1)}}
+.music-badge .dot{
+  width:8px;height:8px;border-radius:50%;
+  background:#1ed760;animation:dotpulse 1s ease infinite;
+}
+@keyframes dotpulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ─── PAGE INDICATOR ─── */
+.page-dots{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  display:flex;gap:8px;z-index:20;
+}
+.pdot{
+  width:6px;height:6px;border-radius:50%;
+  background:rgba(255,255,255,.25);transition:all .3s;
+}
+.pdot.on{background:#d4af37;width:20px;border-radius:3px}
+</style>
+</head>
+<body>
+
+<!-- STARS -->
+<div id="starsLayer"></div>
+
+<!-- FIREWORKS -->
+<canvas id="fireworksCanvas"></canvas>
+
+<!-- CONFETTI -->
+<div class="confetti-wrap" id="confettiWrap"></div>
+
+<!-- MUSIC BADGE -->
+<div class="music-badge" id="musicBadge">
+  <div class="dot"></div>
+  <span>Music playing</span>
+</div>
+
+<!-- PAGE DOTS -->
+<div class="page-dots">
+  <div class="pdot on" id="pd0"></div>
+  <div class="pdot" id="pd1"></div>
+  <div class="pdot" id="pd2"></div>
+  <div class="pdot" id="pd3"></div>
+  <div class="pdot" id="pd4"></div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE 1 — LOGIN
+═══════════════════════════════ -->
+<div class="page active" id="page0">
+  <div class="login-box">
+    <div class="lock-icon">🔐</div>
+    <h2 class="serif">This is just for you</h2>
+    <p class="sans">Enter your special password to open your surprise 💙</p>
+    <div class="input-wrap">
+      <input type="password" id="passInput" placeholder="••••••••" maxlength="30" onkeydown="if(event.key==='Enter')checkPass()">
+    </div>
+    <button class="btn-gold" onclick="checkPass()">Open My Surprise ✨</button>
+    <div class="error-msg" id="errMsg"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE 2 — HAPPY BIRTHDAY
+═══════════════════════════════ -->
+<div class="page" id="page1">
+  <div class="bday-content">
+    <div class="age-ring" id="ageRing">21</div>
+    <h1 class="bday-title serif">
+      Happy Birthday
+      <span>My Love 💙</span>
+    </h1>
+    <p class="bday-sub sans">Today you turn twenty-one</p>
+    <button class="btn-next sans" onclick="goTo(2)">
+      Continue ✨
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE 3 — MUSIC
+═══════════════════════════════ -->
+<div class="page" id="page2">
+  <div class="music-content">
+    <h2 class="music-heading serif">Choose <span>her song</span> 🎵</h2>
+    <div class="spotify-wrap">
+      <div class="spotify-label">Paste a Spotify link</div>
+      <input class="spotify-input" id="spotifyUrl"
+        placeholder="https://open.spotify.com/track/..." 
+        oninput="handleSpotifyInput(this.value)">
+      <div class="music-preset-title">Or pick a vibe</div>
+      <div class="preset-grid" id="presetGrid">
+        <div class="preset-btn" onclick="pickPreset(this,'https://open.spotify.com/embed/playlist/37i9dQZF1DX50QitC6Oqtn')">
+          <strong>💙 Love Songs</strong>Romantic hits playlist
+        </div>
+        <div class="preset-btn" onclick="pickPreset(this,'https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M')">
+          <strong>🎂 Birthday Vibes</strong>Party birthday hits
+        </div>
+        <div class="preset-btn" onclick="pickPreset(this,'https://open.spotify.com/embed/playlist/37i9dQZF1DX4fpCWaHOned')">
+          <strong>✨ Pop Hits</strong>Top pop songs now
+        </div>
+        <div class="preset-btn" onclick="pickPreset(this,'https://open.spotify.com/embed/playlist/37i9dQZF1DX3rxVfibe1L0')">
+          <strong>🌙 Chill Mood</strong>Relaxing feel-good songs
+        </div>
+      </div>
+      <div class="spotify-embed-wrap" id="spotifyEmbed"></div>
+    </div>
+    <p class="music-note">The music will keep playing throughout all pages 💙</p>
+    <button class="btn-next sans" id="musicNextBtn" onclick="goToGallery()" style="opacity:.4;pointer-events:none">
+      Next — View Her Photos →
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE 4 — GALLERY
+═══════════════════════════════ -->
+<div class="page" id="page3">
+  <div class="gallery-content">
+    <h2 class="gallery-heading serif">
+      Our <span>moments</span> 📸
+    </h2>
+    <p class="gallery-hint">Tap each frame to add a photo of her</p>
+    <div class="photo-grid" id="photoGrid"></div>
+    <button class="btn-next sans" onclick="goTo(4)">
+      Next — Read Her Letter 💌
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE 5 — LETTER
+═══════════════════════════════ -->
+<div class="page" id="page4">
+  <div class="letter-content">
+    <div class="letter-icon">💌</div>
+    <h2 class="serif" style="color:#fff;font-size:26px;text-align:center">A letter <span style="color:#d4af37;font-style:italic">for you</span></h2>
+    <div class="letter-card">
+      <div class="letter-from sans">— A message just for you —</div>
+      <textarea class="letter-body serif" id="letterBody" 
+        placeholder="Dear [her name],&#10;&#10;Write your heartfelt letter here… Tell her how much she means to you, your favorite memories, and all your wishes for her 21st year. This is your moment to say everything. 💙"
+        rows="10"></textarea>
+      <div class="letter-sig">
+        <div style="color:rgba(255,255,255,.4);font-size:12px;font-family:Lato,sans-serif">With all my love,</div>
+        <input class="sig-input" id="sigName" placeholder="Your name ✨">
+      </div>
+    </div>
+    <p class="finish-note sans">🎉 You've reached the end of her surprise!<br>Share this page and watch her smile.</p>
+    <div class="hearts-burst" id="heartsBurst"></div>
+  </div>
+</div>
+
+<script>
+/* ── PASSWORD ── */
+const PASSWORD = "birthday21"; // ← CHANGE THIS to her real password
+
+function checkPass(){
+  const val = document.getElementById('passInput').value.trim();
+  const err = document.getElementById('errMsg');
+  if(val.toLowerCase() === PASSWORD.toLowerCase()){
+    err.textContent = '';
+    goTo(1);
+    setTimeout(()=>{ startFireworks(); spawnConfetti(); }, 400);
+  } else {
+    err.textContent = '❌ Hmm, try again! 🥺';
+    const box = document.querySelector('.login-box');
+    box.classList.remove('shake');
+    void box.offsetWidth;
+    box.classList.add('shake');
+    document.getElementById('passInput').value = '';
+  }
+}
+
+/* ── NAVIGATION ── */
+let currentPage = 0;
+function goTo(n){
+  document.getElementById('page'+currentPage).classList.remove('active');
+  document.getElementById('page'+n).classList.add('active');
+  document.querySelectorAll('.pdot').forEach((d,i)=>{
+    d.classList.toggle('on', i===n);
+  });
+  currentPage = n;
+  if(n===4) setTimeout(spawnHearts,600);
+}
+
+function goToGallery(){ goTo(3); }
+
+/* ── STARS ── */
+const sl = document.getElementById('starsLayer');
+for(let i=0;i<100;i++){
+  const s = document.createElement('div');
+  s.className = 'star';
+  const sz = Math.random()*2.5+.5;
+  s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*4}s;animation-duration:${1.5+Math.random()*3}s;opacity:${Math.random()*.6+.1}`;
+  sl.appendChild(s);
+}
+
+/* ── FIREWORKS ── */
+const fCanvas = document.getElementById('fireworksCanvas');
+const fCtx = fCanvas.getContext('2d');
+let fParticles = [], fRunning = false, fAnimId;
+
+function resizeFCanvas(){
+  fCanvas.width = window.innerWidth;
+  fCanvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeFCanvas);
+resizeFCanvas();
+
+function launchFirework(){
+  const x = Math.random()*fCanvas.width;
+  const y = Math.random()*fCanvas.height*0.5+50;
+  const colors = ['#d4af37','#f0d060','#85B7EB','#fff','#378ADD','#ff9ff3','#ffa502'];
+  const c = colors[Math.floor(Math.random()*colors.length)];
+  for(let i=0;i<80;i++){
+    const angle = (Math.PI*2/80)*i;
+    const speed = Math.random()*5+2;
+    fParticles.push({
+      x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
+      life:1,decay:Math.random()*.02+.01,color:c,
+      size:Math.random()*2.5+1
+    });
+  }
+}
+
+function animFireworks(){
+  if(!fRunning) return;
+  fCtx.fillStyle = 'rgba(2,21,43,.18)';
+  fCtx.fillRect(0,0,fCanvas.width,fCanvas.height);
+  fParticles.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy; p.vy+=.06;
+    p.vx*=.98; p.life-=p.decay;
+    fCtx.globalAlpha = Math.max(0,p.life);
+    fCtx.fillStyle = p.color;
+    fCtx.beginPath();
+    fCtx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    fCtx.fill();
+  });
+  fCtx.globalAlpha = 1;
+  fParticles = fParticles.filter(p=>p.life>0);
+  fAnimId = requestAnimationFrame(animFireworks);
+}
+
+let fLaunchInterval;
+function startFireworks(){
+  fRunning = true;
+  fCanvas.style.display = 'block';
+  launchFirework();
+  fLaunchInterval = setInterval(launchFirework, 600);
+  animFireworks();
+  setTimeout(stopFireworks, 8000);
+}
+function stopFireworks(){
+  fRunning = false;
+  clearInterval(fLaunchInterval);
+  fCanvas.style.display = 'none';
+  cancelAnimationFrame(fAnimId);
+  fParticles = [];
+  fCtx.clearRect(0,0,fCanvas.width,fCanvas.height);
+}
+
+/* ── CONFETTI ── */
+function spawnConfetti(){
+  const wrap = document.getElementById('confettiWrap');
+  wrap.innerHTML = '';
+  const colors=['#d4af37','#B5D4F4','#378ADD','#fff','#f5e27a','#85B7EB'];
+  for(let i=0;i<120;i++){
+    const p=document.createElement('div');
+    p.className='cp';
+    const c=colors[Math.floor(Math.random()*colors.length)];
+    p.style.cssText=`left:${Math.random()*100}%;background:${c};border-radius:${Math.random()>.5?'50%':'2px'};animation:fall ${1.5+Math.random()*2.5}s ${Math.random()*1.5}s linear forwards`;
+    wrap.appendChild(p);
+  }
+  setTimeout(()=>wrap.innerHTML='',5000);
+}
+
+/* ── SPOTIFY ── */
+let musicLoaded = false;
+
+function toEmbedUrl(url){
+  url = url.trim();
+  // Convert share url to embed
+  const match = url.match(/open\.spotify\.com\/(track|playlist|album|artist)\/([a-zA-Z0-9]+)/);
+  if(match) return `https://open.spotify.com/embed/${match[1]}/${match[2]}?utm_source=generator&theme=0`;
+  // Already embed
+  if(url.includes('spotify.com/embed')) return url;
+  return null;
+}
+
+function loadSpotify(embedUrl){
+  const wrap = document.getElementById('spotifyEmbed');
+  const h = embedUrl.includes('/track/') ? 152 : 352;
+  wrap.style.display = 'block';
+  wrap.innerHTML = `<iframe src="${embedUrl}" width="100%" height="${h}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="border-radius:14px"></iframe>`;
+  musicLoaded = true;
+  const btn = document.getElementById('musicNextBtn');
+  btn.style.opacity='1'; btn.style.pointerEvents='all';
+  document.getElementById('musicBadge').style.display='flex';
+}
+
+function handleSpotifyInput(val){
+  const url = toEmbedUrl(val);
+  if(url){ loadSpotify(url); }
+}
+
+function pickPreset(el, embedUrl){
+  document.querySelectorAll('.preset-btn').forEach(b=>b.classList.remove('picked'));
+  el.classList.add('picked');
+  document.getElementById('spotifyUrl').value = '';
+  loadSpotify(embedUrl);
+}
+
+/* ── PHOTO GALLERY ── */
+const SLOT_COUNT = 6;
+const grid = document.getElementById('photoGrid');
+for(let i=0;i<SLOT_COUNT;i++){
+  const slot = document.createElement('div');
+  slot.className = 'photo-slot';
+  slot.id = 'slot'+i;
+  slot.innerHTML = `
+    <div class="slot-icon">📷</div>
+    <div class="slot-label">Add photo</div>
+    <img id="slotImg${i}" alt="Photo ${i+1}">
+    <input type="file" id="slotFile${i}" accept="image/*" onchange="loadSlotPhoto(${i},event)">
+  `;
+  slot.onclick = ()=> document.getElementById('slotFile'+i).click();
+  grid.appendChild(slot);
+}
+
+function loadSlotPhoto(i, e){
+  const f = e.target.files[0];
+  if(!f) return;
+  const url = URL.createObjectURL(f);
+  const img = document.getElementById('slotImg'+i);
+  img.src = url;
+  img.style.display = 'block';
+  const slot = document.getElementById('slot'+i);
+  slot.querySelector('.slot-icon').style.display = 'none';
+  slot.querySelector('.slot-label').style.display = 'none';
+  slot.style.borderStyle = 'solid';
+  slot.style.borderColor = '#d4af37';
+}
+
+/* ── HEARTS ── */
+function spawnHearts(){
+  const burst = document.getElementById('heartsBurst');
+  burst.innerHTML = '';
+  const emojis = ['💙','💙','✨','💫','🎂','🌸','💙'];
+  for(let i=0;i<24;i++){
+    const h = document.createElement('div');
+    h.className = 'hrt';
+    h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    h.style.cssText = `left:${Math.random()*100}%;animation-delay:${Math.random()*2}s;font-size:${16+Math.random()*20}px`;
+    burst.appendChild(h);
+  }
+  setTimeout(()=>burst.innerHTML='', 4000);
+}
+</script>
+</body>
+</html>
